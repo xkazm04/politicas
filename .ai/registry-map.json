@@ -15656,8 +15656,12 @@
           "revision": 19,
           "changedAt": "2026-10-15",
           "confidence": "probable",
-          "state": "unknown",
-          "priorNotApplicable": 4
+          "state": "not-applicable",
+          "priorNotApplicable": 4,
+          "evidence": "features/votetrack/ledgerRead.ts:141 The ledger reads every PSP10 roll call in full and filters it by a categorical theme tag (`listVoteEvents`/`listVoteTags` up to the app-wide `KG_READ_CAP`), with no query-driven ranked slice, lane, embedding or fusion; a search of features/votetrack for embedding, vector, rerank, retrieval, cosine, bm25, tsvector and pgvector found nothing, so the subject's precondition does not hold.",
+          "evaluatedAt": "2026-11-10",
+          "evaluatedAgainst": "sha256-b2:a49d27f889212d3f",
+          "evaluatedRevision": 19
         },
         {
           "subject": "design-tokens",
