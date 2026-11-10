@@ -19391,6 +19391,22 @@
       "evaluatedTs": "2026-11-10T00:09:37.548Z",
       "worker": "a53ebc47-5be9-4baf-b90a-73d49b1eddb8",
       "techniques": []
+    },
+    "990e6972-5664-46fe-86ab-e0a8a0f77ccf/prompt-assembly": {
+      "context": "law-archive-late",
+      "subject": "prompt-assembly",
+      "bundle": "software-engineering",
+      "state": "not-applicable",
+      "evaluatedAt": "2026-11-10",
+      "evaluatedTs": "2026-11-10T22:19:18.947Z",
+      "worker": "b56db07d-6bbb-404c-bad9-98c53c052274",
+      "techniques": [
+        {
+          "technique": "layered-composition",
+          "verdict": "not-applicable",
+          "evidence": "scripts/case-loops/law/archive/prepare-batch-013.ts:147 The output is a typed data payload for a later loop step, not a prompt. Any prompt built from it is assembled outside this context."
+        }
+      ]
     }
   }
 }

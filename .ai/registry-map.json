@@ -11068,8 +11068,12 @@
           "revision": 44,
           "changedAt": "2026-10-14",
           "confidence": "probable",
-          "state": "unknown",
-          "priorNotApplicable": 5
+          "state": "not-applicable",
+          "priorNotApplicable": 5,
+          "evidence": "scripts/case-loops/law/archive/prepare-batch-013.ts:147 These archived scripts write deterministic JSON payloads (targets, gate scope, ledger fixes) to disk and assemble no prompt text. A search of all 21 files, and of the whole archive directory, for prompt, anthropic, claude, openai, max_tokens and messages.create found zero hits, so the subject's precondition does not hold.",
+          "evaluatedAt": "2026-11-10",
+          "evaluatedAgainst": "sha256-b2:ad13b2ee69c25e8d",
+          "evaluatedRevision": 44
         },
         {
           "subject": "guest-execution-bounding",
