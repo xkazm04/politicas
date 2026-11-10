@@ -6137,8 +6137,12 @@
           "revision": 52,
           "changedAt": "2026-10-25",
           "confidence": "probable",
-          "state": "unknown",
-          "priorNotApplicable": 5
+          "state": "not-applicable",
+          "priorNotApplicable": 5,
+          "evidence": "scripts/db-bench/vector.ts:6 This context is PGlite maintenance CLIs (backup/restore/migrate/accounting) plus storage benchmarks. Even the vector benchmark says it measures store performance, not any LLM recall layer. Searching every tracked file under scripts/ for the subject's terms (episod, MEMORY.md, agentMemory, recallMemory) found 0 hits. 'recall'/'consolidat'/'remember' are absent from this context's own files and hit only other script subtrees. Nothing here captures, consolidates, decays or injects agent memory, so the subject's precondition does not hold.",
+          "evaluatedAt": "2026-11-10",
+          "evaluatedAgainst": "sha256-b2:2b62b4004acc600d",
+          "evaluatedRevision": 53
         },
         {
           "subject": "retrieval",

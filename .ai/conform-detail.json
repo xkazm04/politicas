@@ -19407,6 +19407,32 @@
           "evidence": "scripts/case-loops/law/archive/prepare-batch-013.ts:147 The output is a typed data payload for a later loop step, not a prompt. Any prompt built from it is assembled outside this context."
         }
       ]
+    },
+    "313a8c55-3182-49d8-a3f7-331198b2093f/agent-memory": {
+      "context": "db-tooling",
+      "subject": "agent-memory",
+      "bundle": "software-engineering",
+      "state": "not-applicable",
+      "evaluatedAt": "2026-11-10",
+      "evaluatedTs": "2026-11-10T22:25:17.002Z",
+      "worker": "4c805d5f-84b3-41ef-bf0b-32ebecf21b24",
+      "techniques": [
+        {
+          "technique": "durable-store-failure-posture",
+          "verdict": "not-applicable",
+          "evidence": "scripts/db/restore.ts:16 Restore moves a damaged store aside instead of deleting it, which looks like deletion-is-not-repair. But the store is the application's Postgres data store, not an agent memory store with a read path into a model, so the technique's precondition does not hold."
+        },
+        {
+          "technique": "recall-injection",
+          "verdict": "not-applicable",
+          "evidence": "scripts/db-bench/vector.ts:6 The only kNN code is a latency benchmark on synthetic vectors. Nothing is recalled into a model context."
+        },
+        {
+          "technique": "memory-governance",
+          "verdict": "not-applicable",
+          "evidence": "scripts/db/backup.ts:26 This only points a human reader at the repo's agent-memory notes. The context never writes to that store or governs it."
+        }
+      ]
     }
   }
 }
