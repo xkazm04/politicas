@@ -16115,44 +16115,43 @@
       "subject": "prompt-assembly",
       "bundle": "software-engineering",
       "state": "unknown",
-      "evaluatedAt": "2026-11-09",
-      "evaluatedTs": "2026-11-09T23:50:41.265Z",
+      "evaluatedAt": "2026-11-10",
+      "evaluatedTs": "2026-11-10T22:49:11.326Z",
       "techniques": [
         {
-          "technique": "context-reachability",
+          "technique": "context-budgeting",
           "verdict": "deviation",
-          "evidence": "lib/analysis/context-model.ts:259 A stale, reachable coverage digest is injected as fact. The comment at lines 122-127 admits a missing row misreports analysed slices as never analysed. The rule is to omit reachable context that cannot be kept fresh."
+          "evidence": "lib/analysis/context-provider.ts:189 This feeder into the analyst context has no named sub-budget and no cap on items; s.notes (context-model.ts:260) and siblings both render without limit. The one limit that exists is the 60-page loop guard, and when it fires it truncates without a notice line."
         },
         {
           "technique": "layered-composition",
           "verdict": "conformant",
-          "evidence": "lib/analysis/context-model.ts:5 One owner and one assembler for the analyst context layer. Both delivery arms (direct and DataHub Lite) import the same builders instead of concatenating text at their call sites."
+          "evidence": "lib/analysis/context-model.ts:232 One assembler builds the context text for both arms; datahub-sync and DirectContextProvider both import it. A section with no data is left out entirely: SOURCE/KNOWN ISSUES render only `if (doc)`. Ordering is not a stability gradient, because the per-slice header line comes first, but this text is a tool-read JSON field rather than a cached prefix."
         },
         {
           "technique": "house-vocabulary-layer",
           "verdict": "conformant",
-          "evidence": "lib/analysis/context-model.ts:118 CORPUS_PRIMER is a single owned section carrying the domain's load-bearing distinctions and deliberate exclusions (club vs party list, the merged K bucket). It is rendered into every dataset doc."
+          "evidence": "lib/analysis/context-model.ts:118 CORPUS_PRIMER (line 113) is the single authority for the house terms. It is attached to every dataset doc and includes deliberate exclusions, such as club ≠ party list and the K bucket that must not be split."
+        },
+        {
+          "technique": "context-reachability",
+          "verdict": "conformant",
+          "evidence": "lib/analysis/context-model.ts:250 The injected material is unreachable institutional memory (publisher sentinels, the 1995 K merge). Its point-in-time counts carry their measurement date, so a stale count the agent cannot check is labelled as dated instead of looking live."
         },
         {
           "technique": "variable-interpolation",
-          "verdict": "deviation",
-          "evidence": "lib/analysis/context-provider.ts:247 In the Lite arm, a missing rubric description is rendered as an empty string. That is one of the dishonest missing-variable outcomes the technique names; it should fail the assembly, use a declared default, or omit the criterion."
-        },
-        {
-          "technique": "pinned-prompt-clock",
-          "verdict": "not-applicable",
-          "evidence": "lib/analysis/context-model.ts:250 The context never reads today's date. The only date it renders is the authored measurement date (asOf), so there is no clock to pin."
+          "verdict": "conformant",
+          "evidence": "lib/analysis/context-model.ts:259 A missing ledger entry gets a declared default instead of an empty string. A missing SOURCE_DOCS entry omits the section, and an unknown entity falls back to a declared id field. Trust classes are not declared explicitly; they appear only as comments, such as notes being 'deterministic, factual'."
         },
         {
           "technique": "history-compaction",
           "verdict": "not-applicable",
-          "evidence": "lib/analysis/context-model.ts:14 This module is a stateless per-slice builder. It holds no multi-turn transcript, so there is nothing to compact."
+          "evidence": "lib/analysis/context-provider.ts:64 The provider is a stateless one-shot read keyed by slice. This context has no conversation history, transcript or compaction."
         },
         {
-          "technique": "context-budgeting",
-          "verdict": "deviation",
-          "evidence": "lib/analysis/context-model.ts:252 The feeder has no named sub-budget and no degradation ladder: every known issue, primer rule and note is appended in full with no size accounting.",
-          "carriedFrom": "2026-11-08"
+          "technique": "pinned-prompt-clock",
+          "verdict": "not-applicable",
+          "evidence": "lib/analysis/context-model.ts:71 The only date in the assembled text is a fixed, authored measurement date. Assembly never reads the wall clock."
         },
         {
           "technique": "fingerprinting-and-cache-keys",
@@ -16162,10 +16161,10 @@
         }
       ],
       "withdrawn": {
-        "worker": "e4b8410a-2088-445b-a600-85224483ad3c",
+        "worker": "692f9fd1-11d2-4d4f-b98e-41ae74d03dde",
         "state": "deviation",
-        "at": "2026-11-09T23:51:06.581272+00:00",
-        "reason": "reviewer (sonnet): The anchors (lib/analysis/context-model.ts and context-provider.ts) are real and say what is claimed, but neither file is in civic-score-computation's file list. That list holds only contribution*, score-citations, score-legibility and low-score-reason. The verdict is about the analyst-context assem"
+        "at": "2026-11-10T22:49:28.005722+00:00",
+        "reason": "reviewer (sonnet): The code claim is accurate: siblingSlices stops silently after 60 pages of 10. But it sits in lib/analysis/context-provider.ts and context-model.ts, which are not among the civic-score-computation context's files (contribution*, score-citations, score-legibility, low-score-reason). It is about the a"
       }
     },
     "288263c6-af06-423e-b473-ec1d630613ac/prompt-assembly": {
