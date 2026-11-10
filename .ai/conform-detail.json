@@ -11912,14 +11912,20 @@
       "subject": "markdown-vault",
       "bundle": "software-engineering",
       "state": "unknown",
-      "evaluatedAt": "2026-11-09",
-      "evaluatedTs": "2026-11-09T23:42:49.255Z",
-      "techniques": [],
+      "evaluatedAt": "2026-11-10",
+      "evaluatedTs": "2026-11-10T22:33:40.890Z",
+      "techniques": [
+        {
+          "technique": "vault-walking",
+          "verdict": "not-applicable",
+          "evidence": "features/shared/forensic/forensicLayer.test.ts:18 The only fs access reads one CSS file at a fixed path. Nothing walks a directory (no readdir found)."
+        }
+      ],
       "withdrawn": {
-        "worker": "efa3b15f-220d-4231-a40f-f99292968d54",
+        "worker": "323d4e4c-0535-499c-b1ac-1c9d5e8850ae",
         "state": "not-applicable",
-        "at": "2026-11-09T23:43:16.519179+00:00",
-        "reason": "reviewer (sonnet): The anchor SourceNote.tsx:2 is only a @catalog doc-comment title for a citation row. It does not show that the context has no markdown vault, so the absence rests on the grep alone and the anchor is incidental."
+        "at": "2026-11-10T22:33:59.341411+00:00",
+        "reason": "reviewer (sonnet): The evidence says forensicLayer.test.ts:18 is the only filesystem read in the context, but features/shared/provenance/provenanceSource.test.ts also uses readFileSync, so that claim is false. The anchor only shows one test reading a CSS file. It does not show that no markdown directory is used as a s"
       }
     },
     "f50627ef-a7a1-40a4-9491-560efa6cb05d/markdown-vault": {
