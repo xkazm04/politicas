@@ -6137,8 +6137,12 @@
           "revision": 52,
           "changedAt": "2026-10-25",
           "confidence": "probable",
-          "state": "unknown",
-          "priorNotApplicable": 5
+          "state": "not-applicable",
+          "priorNotApplicable": 5,
+          "evidence": "scripts/db-bench/vector.ts:6 This context is PGlite maintenance CLIs (backup/restore/migrate/accounting) plus storage benchmarks. Even the vector benchmark says it measures store performance, not any LLM recall layer. Searching every tracked file under scripts/ for the subject's terms (episod, MEMORY.md, agentMemory, recallMemory) found 0 hits. 'recall'/'consolidat'/'remember' are absent from this context's own files and hit only other script subtrees. Nothing here captures, consolidates, decays or injects agent memory, so the subject's precondition does not hold.",
+          "evaluatedAt": "2026-11-10",
+          "evaluatedAgainst": "sha256-b2:2b62b4004acc600d",
+          "evaluatedRevision": 53
         },
         {
           "subject": "retrieval",
@@ -11068,8 +11072,12 @@
           "revision": 44,
           "changedAt": "2026-10-14",
           "confidence": "probable",
-          "state": "unknown",
-          "priorNotApplicable": 5
+          "state": "not-applicable",
+          "priorNotApplicable": 5,
+          "evidence": "scripts/case-loops/law/archive/prepare-batch-013.ts:147 These archived scripts write deterministic JSON payloads (targets, gate scope, ledger fixes) to disk and assemble no prompt text. A search of all 21 files, and of the whole archive directory, for prompt, anthropic, claude, openai, max_tokens and messages.create found zero hits, so the subject's precondition does not hold.",
+          "evaluatedAt": "2026-11-10",
+          "evaluatedAgainst": "sha256-b2:ad13b2ee69c25e8d",
+          "evaluatedRevision": 44
         },
         {
           "subject": "guest-execution-bounding",
@@ -15648,8 +15656,12 @@
           "revision": 19,
           "changedAt": "2026-10-15",
           "confidence": "probable",
-          "state": "unknown",
-          "priorNotApplicable": 4
+          "state": "not-applicable",
+          "priorNotApplicable": 4,
+          "evidence": "features/votetrack/ledgerRead.ts:141 The ledger reads every PSP10 roll call in full and filters it by a categorical theme tag (`listVoteEvents`/`listVoteTags` up to the app-wide `KG_READ_CAP`), with no query-driven ranked slice, lane, embedding or fusion; a search of features/votetrack for embedding, vector, rerank, retrieval, cosine, bm25, tsvector and pgvector found nothing, so the subject's precondition does not hold.",
+          "evaluatedAt": "2026-11-10",
+          "evaluatedAgainst": "sha256-b2:a49d27f889212d3f",
+          "evaluatedRevision": 19
         },
         {
           "subject": "design-tokens",

@@ -1,0 +1,60 @@
+{
+ "schema": "conform-run/1",
+ "worker": "5bf956e8-b9d0-49ca-98d3-dee510ff759b",
+ "subject": "agent-runtime-assembly",
+ "evaluatedAt": "2026-11-10T22:38:59.221570+00:00",
+ "provider": "claude",
+ "model": "claude-opus-5-5",
+ "pairs": [
+  {
+   "context": "labs-graph-routes",
+   "subject": "agent-runtime-assembly",
+   "bundle": "software-engineering",
+   "state": "not-applicable",
+   "evidence": "app/graf/p/[ref]/bundle/route.ts:13 This context is only thin Next.js read routes (page mounts, a JSON-LD GET handler, and OG image renderers). A case-insensitive search of app/graf, app/referendum, app/svedectvi and app/rentgen for agent, plugin, checkpoint, mcp, llm and hook found 0 files, so there is no hook chain, contributed-code loading, model or tool call, or conversation checkpoint for the subject to govern.",
+   "techniques": [
+    {
+     "technique": "bounded-projection-of-external-work",
+     "verdict": "not-applicable",
+     "evidence": "app/graf/p/[ref]/opengraph-image.tsx:54 The only external work is a font fetch bounded inside one request. No tool operation outlives a turn, and no agent loop polls remote status."
+    },
+    {
+     "technique": "operator-tier-code-loading",
+     "verdict": "not-applicable",
+     "evidence": "app/rentgen/page.tsx:3 Code comes in only through static imports. No configuration names code to load into an agent runtime."
+    },
+    {
+     "technique": "host-routes-win",
+     "verdict": "not-applicable",
+     "evidence": "app/graf/page.tsx:3 Routes are file-system App Router pages owned by the host. No contribution mounts handlers on them."
+    }
+   ],
+   "absenceTerms": [
+    "agent",
+    "plugin",
+    "checkpoint",
+    "mcp",
+    "llm"
+   ]
+  }
+ ],
+ "declined": [],
+ "consults": [
+  {
+   "ts": "2026-11-10T22:38:59.221570+00:00",
+   "bundle": "software-engineering",
+   "subjects": [
+    "agent-runtime-assembly"
+   ],
+   "techniques": [
+    "bounded-projection-of-external-work",
+    "host-routes-win",
+    "operator-tier-code-loading"
+   ],
+   "deviations": 0,
+   "context": "labs-graph-routes",
+   "via": "curator-multi:claude",
+   "model": "claude-opus-5-5"
+  }
+ ]
+}
